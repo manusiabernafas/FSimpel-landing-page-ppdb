@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PPDB Online 2026/2027 — Sekolah Unggulan Nusantara</title>
+  <style>
+    :root {
+      --bg-page: #F4F6F9;
+      --surface: #FFFFFF;
+      --primary: #0F5132;       /* Hijau Zamrud Akademik */
+      --primary-dark: #0A3622;
+      --primary-soft: #E6F4ED;
+      --gold: #C58B2A;          /* Aksen Emas Prestasi */
+      --gold-soft: #FEF6E7;
+      --navy: #1E293B;
+      --text-main: #1F2937;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --radius-lg: 18px;
+      --radius-md: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 20px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .school-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FDE68A;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .school-title h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .school-title span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-panitia {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-panitia.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(130deg, var(--primary-dark) 0%, var(--primary) 65%, #196F47 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(253, 230, 138, 0.18);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      color: #FDE68A;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      color: #E2E8F0;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: #F59E0B;
+      color: #1E293B;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      display: inline-block;
+    }
+
+    .btn-gold:hover { background: #D97706; color: #FFF; }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      display: inline-block;
+    }
+
+    .hero-schedule-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .hero-schedule-card h3 {
+      font-size: 0.92rem;
+      color: #FDE68A;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      font-size: 0.82rem;
+    }
+
+    .schedule-list li {
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .schedule-list li:last-child { border-bottom: none; }
+
+    /* Info Grid: Alur & Syarat */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .info-card p, .info-card ul {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .info-card ul {
+      padding-left: 16px;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Layout Form PPDB + Panel Cek Status */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-header p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin: 14px 0 10px;
+    }
+
+    .form-section-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .fg {
+      margin-bottom: 12px;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .req { color: var(--danger); }
+
+    .fc {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #F8FAFC;
+      color: var(--text-main);
+    }
+
+    .fc:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-submit:hover { background: var(--primary-dark); }
+    .btn-submit:disabled { background: #94A3B8; cursor: not-allowed; }
+
+    /* Bukti Pendaftaran Digital */
+    .receipt-box {
+      background: var(--primary-soft);
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .receipt-box h3 {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .reg-number-display {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin: 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .receipt-detail {
+      font-size: 0.83rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .btn-wa-confirm {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #25D366;
+      color: #064E3B;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    /* Cek Status Box */
+    .status-result {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .st-wait { background: var(--gold-soft); color: #92400E; }
+    .st-ok { background: var(--primary-soft); color: var(--primary); }
+    .st-no { background: var(--danger-soft); color: var(--danger); }
+
+    /* PANEL PANITIA (ADMIN CRUD) */
+    .hidden { display: none !important; }
+
+    .admin-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pendaftar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pendaftar-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pendaftar-info h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .pendaftar-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pendaftar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-status {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-page);
+    }
+
+    .btn-del-sm {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--navy);
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 820px) {
+      .hero, .main-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <div class="school-brand">
+        <div class="school-crest">SN</div>
+        <div class="school-title">
+          <h1>SMA Unggulan Nusantara</h1>
+          <span>PPDB Tahun Ajaran 2026/2027</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#alur" class="nav-link">Alur &amp; Syarat</a>
+        <a href="#formulir" class="nav-link">Formulir Daftar</a>
+        <a href="#cek-status" class="nav-link">Cek Status</a>
+        <button type="button" class="btn-panitia" id="btnTogglePanitia" onclick="bukaPanelPanitia()">Panel Panitia</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- HALAMAN UTAMA PPDB -->
+    <div id="viewPublik">
+      
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div>
+          <span class="hero-pill">&#127891; Pendaftaran Gelombang 1 Dibuka</span>
+          <h2>Penerimaan Peserta Didik Baru 2026/2027</h2>
+          <p>
+            Wujudkan generasi berkarakter, unggul dalam sains, teknologi, dan literasi digital. Daftar secara online dari rumah dengan proses cepat tanpa antre.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#formulir" class="btn-gold">Isi Formulir PPDB &rarr;</a>
+            <a href="#cek-status" class="btn-outline-light">Cek Status Pendaftaran</a>
+          </div>
+        </div>
+
+        <div class="hero-schedule-card">
+          <h3>Jadwal Penting PPDB</h3>
+          <ul class="schedule-list">
+            <li><span>Gelombang 1 (Beasiswa)</span> <strong>Nov &ndash; Des 2026</strong></li>
+            <li><span>Gelombang 2 (Reguler)</span> <strong>Jan &ndash; Mar 2027</strong></li>
+            <li><span>Tes Pemetaan &amp; Wawancara</span> <strong>Setiap Sabtu</strong></li>
+            <li><span>Pengumuman Kelulusan</span> <strong>3 Hari Kerja</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ALUR & PERSYARATAN -->
+      <section id="alur">
+        <h2 class="section-title">Alur &amp; Persyaratan Pendaftaran</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="step-badge">LANGKAH 01</span>
+            <h3>Isi Formulir Online</h3>
+            <p>Lengkapi biodata calon siswa, NISN, asal sekolah SMP/MTs, serta pilih jalur pendaftaran dan peminatan jurusan.</p>
+          </div>
+
+          <div class="info-card">
+            <span class="step-badge">LANGKAH 02</span>
+            <h3>Simpan Nomor Registrasi</h3>
+            <p>Setelah mengirim formulir, sistem otomatis menerbitkan Nomor Registrasi PPDB untuk memantau status verifikasi.</p>
+          </div>
+
+          <div class="info-card">
+            <span class="step-badge">BERKAS FISIK</span>
+            <h3>Dokumen Daftar Ulang</h3>
+            <ul>
+              <li>Fotokopi Kartu Keluarga &amp; Akta Kelahiran</li>
+              <li>Surat Keterangan Lulus / Rapor Smt 1&ndash;5</li>
+              <li>Pas foto berwarna 3x4 (2 lembar)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULIR PENDAFTARAN & CEK STATUS -->
+      <div class="main-grid">
+        
+        <!-- KOLOM KIRI: FORMULIR PPDB -->
+        <section id="formulir" class="card-box">
+          <div class="card-header">
+            <h2>Formulir Pendaftaran Siswa Baru</h2>
+            <p>Pastikan data diisi sesuai dengan Ijazah/Rapor dan Kartu Keluarga.</p>
+          </div>
+
+          <form id="ppdbForm" onsubmit="kirimPendaftaran(event)">
+            
+            <div class="form-section-label">1. Identitas Calon Peserta Didik</div>
+            
+            <div class="fg">
+              <label for="nama">Nama Lengkap Siswa <span class="req">*</span></label>
+              <input type="text" id="nama" class="fc" placeholder="Contoh: Muhammad Rizky Pratama" required>
+            </div>
+
+            <div class="row-2">
+              <div class="fg">
+                <label for="nisn">NISN (10 Digit) <span class="req">*</span></label>
+                <input type="text" id="nisn" class="fc" pattern="[0-9]{10}" maxlength="10" placeholder="008xxxxxxx" required>
+              </div>
+              <div class="fg">
+                <label for="jenisKelamin">Jenis Kelamin <span class="req">*</span></label>
+                <select id="jenisKelamin" class="fc" required>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="fg">
+                <label for="tempatLahir">Tempat Lahir <span class="req">*</span></label>
+                <input type="text" id="tempatLahir" class="fc" placeholder="Kota/Kabupaten" required>
+              </div>
+              <div class="fg">
+                <label for="tanggalLahir">Tanggal Lahir <span class="req">*</span></label>
+                <input type="date" id="tanggalLahir" class="fc" required>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label for="asalSekolah">Asal Sekolah (SMP / MTs) <span class="req">*</span></label>
+              <input type="text" id="asalSekolah" class="fc" placeholder="Contoh: SMP Negeri 1 Nusantara" required>
+            </div>
+
+            <div class="form-section-label">2. Pilihan Jalur &amp; Peminatan</div>
+
+            <div class="row-2">
+              <div class="fg">
+                <label for="jalur">Jalur Pendaftaran <span class="req">*</span></label>
+                <select id="jalur" class="fc" required>
+                  <option value="Jalur Reguler">Jalur Reguler</option>
+                  <option value="Jalur Prestasi">Jalur Prestasi (Akademik/Non-Akademik)</option>
+                  <option value="Jalur Beasiswa Tahfidz">Jalur Beasiswa / Tahfidz</option>
+                  <option value="Jalur Afirmasi">Jalur Afirmasi</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="jurusan">Pilihan Peminatan <span class="req">*</span></label>
+                <select id="jurusan" class="fc" required>
+                  <option value="IPA / Sains Terpadu">IPA / Sains Terpadu</option>
+                  <option value="IPS / Sosial Humaniora">IPS / Sosial Humaniora</option>
+                  <option value="Kelas Digital & Informatika">Kelas Digital &amp; Informatika</option>
+                  <option value="Kelas Bahasa & Internasional">Kelas Bahasa &amp; Internasional</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section-label">3. Data Orang Tua / Wali &amp; Kontak</div>
+
+            <div class="row-2">
+              <div class="fg">
+                <label for="namaOrtu">Nama Orang Tua / Wali <span class="req">*</span></label>
+                <input type="text" id="namaOrtu" class="fc" placeholder="Nama Ayah / Ibu / Wali" required>
+              </div>
+              <div class="fg">
+                <label for="noWa">No. WhatsApp Aktif <span class="req">*</span></label>
+                <input type="tel" id="noWa" class="fc" placeholder="0812xxxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label for="alamat">Alamat Lengkap Domisili <span class="req">*</span></label>
+              <textarea id="alamat" class="fc" rows="2" placeholder="Nama jalan, RT/RW, Desa/Kelurahan, Kecamatan..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnDaftar">Kirim Pendaftaran PPDB</button>
+          </form>
+
+          <!-- Bukti Pendaftaran Muncul Setelah Berhasil Daftar -->
+          <div id="receiptCard" class="receipt-box hidden">
+            <h3>&#9989; Pendaftaran Berhasil Tercatat!</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Simpan atau tangkap layar (screenshot) bukti pendaftaran berikut:</p>
+            <div class="reg-number-display" id="resNoReg">PPDB-2026-0000</div>
+            <div class="receipt-detail" id="resDetail"></div>
+            <a id="btnWaPanitia" href="#" target="_blank" class="btn-wa-confirm">Konfirmasi ke Panitia via WhatsApp &rarr;</a>
+          </div>
+        </section>
+
+        <!-- KOLOM KANAN: CEK STATUS PENDAFTARAN -->
+        <aside id="cek-status" class="card-box">
+          <div class="card-header">
+            <h2>Cek Status Pendaftaran</h2>
+            <p>Masukkan Nomor Registrasi atau NISN siswa untuk melihat hasil verifikasi berkas.</p>
+          </div>
+
+          <form onsubmit="prosesCekStatus(event)">
+            <div class="fg">
+              <label for="inputCek">No. Registrasi / NISN</label>
+              <input type="text" id="inputCek" class="fc" placeholder="Contoh: PPDB-2026-1001" required>
+            </div>
+            <button type="submit" class="btn-submit" id="btnCek" style="background: var(--navy);">Cek Status Sekarang</button>
+          </form>
+
+          <div id="hasilCekBox" class="status-result hidden"></div>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-muted);">
+            <strong>Pusat Informasi PPDB:</strong><br>
+            Senin &ndash; Sabtu, Pukul 08.00 &ndash; 15.00 WIB<br>
+            WhatsApp Panitia: <strong>0812-3456-7890</strong>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- PANEL PANITIA (ADMIN VERIFIKASI & CRUD) -->
+    <div id="viewPanitia" class="hidden">
+      <div class="card-box">
+        <div class="admin-header-bar">
+          <div>
+            <h2 style="font-size:1.15rem; font-weight:800; color:var(--navy);">Panel Verifikasi Panitia PPDB</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Kelola data pendaftar, perbarui status kelulusan, atau hapus data ganda.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="filterAdmin" class="fc" style="max-width:210px;" placeholder="Cari nama / NISN..." oninput="renderAdminList()">
+            <button type="button" class="btn-panitia" onclick="kembaliKePublik()">&larr; Kembali ke Landing Page</button>
+          </div>
+        </div>
+
+        <div class="pendaftar-list" id="adminPendaftarList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">Notifikasi</div>
+
+  <script>
+    // Nomor WhatsApp Panitia PPDB (Format 628xxx)
+    const WA_PANITIA = '6281234567890';
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+    let currentPin = '';
+    let adminDataList = [];
+
+    // Data demo untuk pratinjau lokal di browser
+    const localSamplePPDB = [
+      {
+        noReg: 'PPDB-2026-1001',
+        waktu: '2026-11-28 08:15',
+        nama: 'Ahmad Fauzan Al-Ghifari',
+        nisn: '0081234567',
+        jenisKelamin: 'Laki-laki',
+        ttl: 'Jombang, 2011-05-14',
+        asalSekolah: 'MTs Negeri 1 Jombang',
+        jalur: 'Jalur Prestasi',
+        jurusan: 'IPA / Sains Terpadu',
+        namaOrtu: 'H. Abdul Rahman',
+        noWa: '081234567890',
+        alamat: 'Jl. Merdeka No. 12, Jombang',
+        statusSeleksi: 'Diterima'
+      },
+      {
+        noReg: 'PPDB-2026-1002',
+        waktu: '2026-11-28 09:30',
+        nama: 'Nabila Putri Azzahra',
+        nisn: '0087654321',
+        jenisKelamin: 'Perempuan',
+        ttl: 'Mojokerto, 2011-08-22',
+        asalSekolah: 'SMP Islam Terpadu Al-Hikmah',
+        jalur: 'Jalur Reguler',
+        jurusan: 'IPS / Sosial Humaniora',
+        namaOrtu: 'Siti Aminah',
+        noWa: '085678901234',
+        alamat: 'Perum Griya Indah Blok B-4, Mojokerto',
+        statusSeleksi: 'Menunggu Verifikasi'
+      }
+    ];
+
+    function getLocalDB() {
+      const saved = localStorage.getItem('ppdb_2026_demo');
+      if (saved) return JSON.parse(saved);
+      localStorage.setItem('ppdb_2026_demo', JSON.stringify(localSamplePPDB));
+      return localSamplePPDB;
+    }
+
+    function saveLocalDB(list) {
+      localStorage.setItem('ppdb_2026_demo', JSON.stringify(list));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.innerText = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // SUBMIT FORMULIR PPDB
+    function kirimPendaftaran(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnDaftar');
+      btn.disabled = true;
+      btn.innerText = 'Memproses Pendaftaran...';
+
+      const payload = {
+        nama: document.getElementById('nama').value,
+        nisn: document.getElementById('nisn').value,
+        jenisKelamin: document.getElementById('jenisKelamin').value,
+        tempatLahir: document.getElementById('tempatLahir').value,
+        tanggalLahir: document.getElementById('tanggalLahir').value,
+        asalSekolah: document.getElementById('asalSekolah').value,
+        jalur: document.getElementById('jalur').value,
+        jurusan: document.getElementById('jurusan').value,
+        namaOrtu: document.getElementById('namaOrtu').value,
+        noWa: document.getElementById('noWa').value,
+        alamat: document.getElementById('alamat').value
+      };
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.innerText = 'Kirim Pendaftaran PPDB';
+            if (res.status === 'ok') {
+              tampilkanBukti(res.record);
+              document.getElementById('ppdbForm').reset();
+              showToast(res.message);
+            } else {
+              alert(res.message);
+            }
+          })
+          .withFailureHandler(function(err) {
+            btn.disabled = false;
+            btn.innerText = 'Kirim Pendaftaran PPDB';
+            alert('Gagal mengirim: ' + err.message);
+          })
+          .daftarPPDB(payload);
+      } else {
+        const db = getLocalDB();
+        if (db.some(x => x.nisn === payload.nisn.trim())) {
+          btn.disabled = false;
+          btn.innerText = 'Kirim Pendaftaran PPDB';
+          alert('NISN ' + payload.nisn + ' sudah terdaftar (Pratinjau Lokal).');
+          return;
+        }
+        const noReg = 'PPDB-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const rec = {
+          noReg: noReg,
+          waktu: 'Baru saja',
+          nama: payload.nama.trim(),
+          nisn: payload.nisn.trim(),
+          jenisKelamin: payload.jenisKelamin,
+          ttl: payload.tempatLahir + ', ' + payload.tanggalLahir,
+          asalSekolah: payload.asalSekolah.trim(),
+          jalur: payload.jalur,
+          jurusan: payload.jurusan,
+          namaOrtu: payload.namaOrtu.trim(),
+          noWa: payload.noWa.trim(),
+          alamat: payload.alamat.trim(),
+          statusSeleksi: 'Menunggu Verifikasi'
+        };
+        db.push(rec);
+        saveLocalDB(db);
+        tampilkanBukti(rec);
+        document.getElementById('ppdbForm').reset();
+        btn.disabled = false;
+        btn.innerText = 'Kirim Pendaftaran PPDB';
+        showToast('Pendaftaran berhasil (Mode Pratinjau Lokal)');
+      }
+    }
+
+    function tampilkanBukti(rec) {
+      const box = document.getElementById('receiptCard');
+      document.getElementById('resNoReg').innerText = rec.noReg;
+      document.getElementById('resDetail').innerHTML = `
+        <strong>Nama:</strong> ${esc(rec.nama)}<br>
+        <strong>NISN:</strong> ${esc(rec.nisn)}<br>
+        <strong>Asal Sekolah:</strong> ${esc(rec.asalSekolah)}<br>
+        <strong>Jalur / Jurusan:</strong> ${esc(rec.jalur)} &mdash; ${esc(rec.jurusan)}<br>
+        <strong>Status:</strong> ${esc(rec.statusSeleksi)}
+      `;
+
+      const teksWA = `Assalamu'alaikum / Halo Panitia PPDB,\nSaya telah mendaftar PPDB Online:\n- No. Registrasi: *${rec.noReg}*\n- Nama: *${rec.nama}*\n- NISN: ${rec.nisn}\n- Asal Sekolah: ${rec.asalSekolah}\n- Jalur: ${rec.jalur} (${rec.jurusan})\n\nMohon informasi langkah verifikasi selanjutnya. Terima kasih.`;
+      document.getElementById('btnWaPanitia').href = `https://wa.me/${WA_PANITIA}?text=${encodeURIComponent(teksWA)}`;
+
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // CEK STATUS PENDAFTARAN
+    function prosesCekStatus(e) {
+      e.preventDefault();
+      const keyword = document.getElementById('inputCek').value.trim();
+      const btn = document.getElementById('btnCek');
+      const box = document.getElementById('hasilCekBox');
+
+      btn.disabled = true;
+      btn.innerText = 'Mencari...';
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.innerText = 'Cek Status Sekarang';
+            renderHasilCek(res);
+          })
+          .withFailureHandler(function(err) {
+            btn.disabled = false;
+            btn.innerText = 'Cek Status Sekarang';
+            box.classList.remove('hidden');
+            box.innerHTML = `<span style="color:var(--danger);">Error: ${esc(err.message)}</span>`;
+          })
+          .cekStatusPPDB(keyword);
+      } else {
+        const db = getLocalDB();
+        const found = db.find(x => x.noReg.toLowerCase() === keyword.toLowerCase() || x.nisn === keyword);
+        btn.disabled = false;
+        btn.innerText = 'Cek Status Sekarang';
+        if (found) {
+          renderHasilCek({ status: 'ok', data: found });
+        } else {
+          renderHasilCek({ status: 'not_found', message: 'Data "' + keyword + '" tidak ditemukan.' });
+        }
+      }
+    }
+
+    function renderHasilCek(res) {
+      const box = document.getElementById('hasilCekBox');
+      box.classList.remove('hidden');
+
+      if (res.status !== 'ok') {
+        box.innerHTML = `<p style="color:var(--danger); font-weight:700;">${esc(res.message)}</p>`;
+        return;
+      }
+
+      const d = res.data;
+      let badgeClass = 'st-wait';
+      if (d.statusSeleksi === 'Diterima') badgeClass = 'st-ok';
+      if (d.statusSeleksi === 'Tidak Diterima') badgeClass = 'st-no';
+
+      box.innerHTML = `
+        <div style="font-size:0.75rem; color:var(--text-muted);">${esc(d.noReg)}</div>
+        <div style="font-size:1rem; font-weight:800; color:var(--navy);">${esc(d.nama)}</div>
+        <div style="margin:4px 0;">Asal: ${esc(d.asalSekolah)}</div>
+        <div>Jalur: ${esc(d.jalur)} (${esc(d.jurusan)})</div>
+        <span class="badge-status ${badgeClass}">${esc(d.statusSeleksi)}</span>
+      `;
+    }
+
+    // PANEL PANITIA (ADMIN CRUD)
+    function bukaPanelPanitia() {
+      const pin = prompt('Masukkan PIN Panitia PPDB (Default: 2026):');
+      if (!pin) return;
+
+      if (isGAS) {
+        showToast('Memverifikasi PIN...');
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res.status === 'ok') {
+              currentPin = pin;
+              adminDataList = res.data || [];
+              document.getElementById('viewPublik').classList.add('hidden');
+              document.getElementById('viewPanitia').classList.remove('hidden');
+              document.getElementById('btnTogglePanitia').classList.add('active');
+              renderAdminList();
+            } else {
+              alert(res.message);
+            }
+          })
+          .getSemuaPendaftar(pin);
+      } else {
+        if (pin !== '2026') {
+          alert('PIN salah! Gunakan 2026 untuk demo.');
+          return;
+        }
+        currentPin = pin;
+        adminDataList = getLocalDB().slice().reverse();
+        document.getElementById('viewPublik').classList.add('hidden');
+        document.getElementById('viewPanitia').classList.remove('hidden');
+        document.getElementById('btnTogglePanitia').classList.add('active');
+        renderAdminList();
+      }
+    }
+
+    function kembaliKePublik() {
+      document.getElementById('viewPanitia').classList.add('hidden');
+      document.getElementById('viewPublik').classList.remove('hidden');
+      document.getElementById('btnTogglePanitia').classList.remove('active');
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById('adminPendaftarList');
+      const q = document.getElementById('filterAdmin').value.toLowerCase();
+
+      const filtered = adminDataList.filter(item =>
+        item.nama.toLowerCase().includes(q) ||
+        item.nisn.includes(q) ||
+        item.noReg.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.86rem;">Tidak ada data pendaftar.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="pendaftar-item">
+          <div class="pendaftar-info">
+            <h4>${esc(item.nama)} <span style="font-weight:500; color:var(--text-muted);">(${esc(item.noReg)})</span></h4>
+            <p>NISN: ${esc(item.nisn)} &bull; ${esc(item.asalSekolah)} &bull; <strong>${esc(item.jalur)}</strong> (${esc(item.jurusan)})</p>
+            <p>Ortu: ${esc(item.namaOrtu)} &bull; WA: ${esc(item.noWa)}</p>
+          </div>
+          <div class="pendaftar-controls">
+            <select class="select-status" onchange="ubahStatus('${item.noReg}', this.value)">
+              <option value="Menunggu Verifikasi" ${item.statusSeleksi === 'Menunggu Verifikasi' ? 'selected' : ''}>Menunggu Verifikasi</option>
+              <option value="Berkas Lengkap" ${item.statusSeleksi === 'Berkas Lengkap' ? 'selected' : ''}>Berkas Lengkap</option>
+              <option value="Diterima" ${item.statusSeleksi === 'Diterima' ? 'selected' : ''}>Diterima</option>
+              <option value="Cadangan" ${item.statusSeleksi === 'Cadangan' ? 'selected' : ''}>Cadangan</option>
+              <option value="Tidak Diterima" ${item.statusSeleksi === 'Tidak Diterima' ? 'selected' : ''}>Tidak Diterima</option>
+            </select>
+            <button type="button" class="btn-del-sm" onclick="hapusDataPendaftar('${item.noReg}')">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function ubahStatus(noReg, statusBaru) {
+      if (isGAS) {
+        showToast('Menyimpan status...');
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res.status === 'ok') {
+              adminDataList = res.data;
+              renderAdminList();
+              showToast('Status diperbarui menjadi: ' + statusBaru);
+            }
+          })
+          .updateStatusPendaftar(currentPin, noReg, statusBaru);
+      } else {
+        const db = getLocalDB();
+        const idx = db.findIndex(x => x.noReg === noReg);
+        if (idx > -1) db[idx].statusSeleksi = statusBaru;
+        saveLocalDB(db);
+        adminDataList = db.slice().reverse();
+        renderAdminList();
+        showToast('Status diperbarui (Lokal)');
+      }
+    }
+
+    function hapusDataPendaftar(noReg) {
+      if (!confirm('Hapus data pendaftar ' + noReg + '?')) return;
+
+      if (isGAS) {
+        showToast('Menghapus data...');
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res.status === 'ok') {
+              adminDataList = res.data;
+              renderAdminList();
+              showToast('Data pendaftar dihapus.');
+            }
+          })
+          .hapusPendaftar(currentPin, noReg);
+      } else {
+        const db = getLocalDB().filter(x => x.noReg !== noReg);
+        saveLocalDB(db);
+        adminDataList = db.slice().reverse();
+        renderAdminList();
+        showToast('Data dihapus (Lokal)');
+      }
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
